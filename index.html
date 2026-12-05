@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<!--
+  index.html — Second Season storefront (concept demo)
+
+  Static shell only. Dynamic behaviour lives elsewhere:
+    main.js      fetches /.netlify/functions/inventory,
+                 renders items into #product-grid (not written yet)
+    styles.css   styling (not written yet)
+
+  Data flow: browser -> main.js -> inventory function -> seed-data.json
+             (later: -> Netlify Blobs; endpoint URL unchanged)
+-->
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Second Season — Vintage, Brighton</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main>
+    <h1>Second Season</h1>
+    <!-- Mount point: product cards rendered here by main.js -->
+    <div id="product-grid"></div>
+  </main>
+
+  <!-- defer: guarantees the DOM exists before main.js runs -->
+  <script src="main.js" defer></script>
+</body>
+</html>
