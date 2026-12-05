@@ -10,17 +10,18 @@
  * (README: "Stock decrements after a demo order").
  * The endpoint URL stays the same, so the frontend won't change.
  *
- * WHY require() AND NOT fs:
- * Netlify bundles functions with esbuild; require() inlines the JSON
- * into the bundle, so it survives deployment without path tricks.
+ * WHY `import` FOR A JSON FILE:
+ * Netlify bundles functions with esbuild, which inlines the JSON
+ * at build time. Don't run this file with bare `node` — in plain
+ * Node, JSON imports need extra syntax; the bundler spares us that.
  *
  * READ-ONLY. Decrement/reset will be separate functions
  * built on lib/store.js.
  */
 
-const seed = require("./lib/seed-data.json");
+import seed from "./lib/seed-data.json";
 
-exports.handler = async () => {
+export const handler = async () => {
   return {
     statusCode: 200,
     headers: { "Content-Type": "application/json" },
