@@ -1,5 +1,11 @@
 {
   "name": "second-season",
   "version": "0.1.0",
-  "type": "module"
+  "type": "module",
+  "devDependencies": {
+    "netlify-cli": "^27.23.0"
+  },
+ "scripts": {
+  "dev": "netlify dev"
+}
 }
